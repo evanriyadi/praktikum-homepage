@@ -1,0 +1,315 @@
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Times New Roman', serif;
+    background-color: #fef9f2;
+    color: #2d2d2d;
+    line-height: 1.6;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border-bottom: 3px solid #f4a166;
+}
+
+nav a {
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+nav .brand a {
+    color: #f4a166;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+nav .menu {
+    display: flex;
+    gap: 2rem;
+    margin-right: 2rem;
+}
+
+nav .menu a {
+    color: #333;
+    font-size: 1.1rem;
+    font-weight: 500;
+    position: relative;
+}
+
+nav .menu a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #f4a166;
+    transition: width 0.3s ease;
+}
+
+nav .menu a:hover {
+    color: #f4a166;
+}
+
+nav .menu a:hover::after {
+    width: 100%;
+}
+
+/* ===== MAIN LAYOUT (FLEXBOX UNTUK CARD GRID) ===== */
+main {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 80px; /* Memberi ruang untuk navbar fixed */
+}
+
+/* HOME & MENU sections full width */
+#home, #menu {
+    flex: 0 0 100%;
+}
+
+/* ===== HOME SECTION ===== */
+#home {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('./assets/background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 10%;
+    color: white;
+}
+
+#home h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    max-width: 800px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    margin-bottom: 1.5rem;
+}
+
+#home button {
+    background: linear-gradient(135deg, #ff8c42, #f4a166);
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#home button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+#home a {
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+/* ===== MENU SECTION ===== */
+#menu {
+    background-color: #fff8f0;
+    text-align: center;
+    padding: 4rem 2rem 2rem;
+}
+
+#menu h2 {
+    font-size: 3rem;
+    color: #f4a166;
+    margin-bottom: 0.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+#menu h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: #ff8c42;
+    border-radius: 2px;
+}
+
+/* ===== CARDS (sebagai flex items) ===== */
+.card {
+    flex: 1 1 280px; /* Minimum lebar 280px, bisa tumbuh */
+    max-width: 320px;
+    background-color: #ffffff;
+    border-radius: 24px;
+    padding: 1.5rem 1rem 2rem;
+    margin: 1.5rem auto;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid #ffeed9;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 35px rgba(244, 161, 102, 0.2);
+    border-color: #f4a166;
+}
+
+.card img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #fff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    margin-top: -60px; /* Efek timbul */
+    background-color: white;
+    transition: transform 0.3s ease;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.card h3 {
+    font-size: 1.8rem;
+    color: #333;
+    margin: 1rem 0 0.5rem;
+    font-weight: 600;
+}
+
+.card p {
+    background: linear-gradient(135deg, #ff8c42, #f4a166);
+    color: white;
+    font-weight: bold;
+    font-size: 1.3rem;
+    padding: 0.6rem 1.5rem;
+    border-radius: 40px;
+    display: inline-block;
+    box-shadow: 0 5px 10px rgba(244, 161, 102, 0.4);
+    margin-top: 0.8rem;
+    border: 2px solid transparent;
+    transition: background 0.3s ease;
+}
+
+.card:hover p {
+    background: white;
+    color: #f4a166;
+    border-color: #f4a166;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    flex: 0 0 100%;
+    background-color: #2d2d2d;
+    color: #f0f0f0;
+    text-align: center;
+    padding: 1.8rem;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    border-top: 4px solid #f4a166;
+}
+
+footer p {
+    opacity: 0.9;
+}
+
+/* ===== RESPONSIVE ADJUSTMENTS ===== */
+@media (max-width: 768px) {
+    nav {
+        padding: 0.8rem 1rem;
+    }
+
+    nav .brand a {
+        font-size: 1.4rem;
+        margin-left: 0;
+    }
+
+    nav .menu {
+        gap: 1rem;
+        margin-right: 0;
+    }
+
+    nav .menu a {
+        font-size: 1rem;
+    }
+
+    #home {
+        padding: 0 5%;
+        min-height: 70vh;
+    }
+
+    #home h1 {
+        font-size: 2.5rem;
+    }
+
+    #home button {
+        padding: 0.8rem 1.8rem;
+    }
+
+    #menu h2 {
+        font-size: 2.5rem;
+    }
+
+    .card {
+        flex: 1 1 240px;
+        margin: 1.5rem 0.5rem;
+    }
+
+    .card img {
+        width: 130px;
+        height: 130px;
+        margin-top: -40px;
+    }
+
+    .card h3 {
+        font-size: 1.5rem;
+    }
+
+    .card p {
+        font-size: 1.1rem;
+        padding: 0.4rem 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    nav .menu {
+        gap: 0.8rem;
+    }
+
+    nav .menu a {
+        font-size: 0.9rem;
+    }
+
+    .card {
+        flex: 1 1 100%;
+        max-width: 90%;
+    }
+}
